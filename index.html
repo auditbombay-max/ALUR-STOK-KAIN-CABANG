@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Input Stok Kain Cabang 2027</title>
+<meta name="description" content="Panduan animasi cara mengisi Excel Stok Kain Cabang 2027, diikuti dengan satu roll nyata dari file.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --indigo:#1F3A5F; --indigo-d:#142843; --teal:#0F766E; --teal-l:#E1F2F0;
+  --ink:#1B2430; --muted:#5B6776; --paper:#F7F8FA; --white:#fff; --line:#D8DEE7;
+  --mustard:#E0A100; --madder:#B3342E; --madder-bg:#F5B7B1; --warn-bg:#FFE08A; --gray-bg:#E5E7EB;
+  --input:#0000FF; --input-bg:#FFFBE6;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;font-variant-numeric:tabular-nums}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800;color:var(--indigo)}
+p{margin:0}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch;margin-top:.8rem}
+section{padding:clamp(48px,8vw,96px) 0}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(20,40,67,.94);backdrop-filter:blur(6px)}
+.nav .wrap{display:flex;gap:6px 22px;align-items:center;flex-wrap:wrap;padding:10px 0}
+.nav b{font-family:var(--display);color:#fff;margin-right:auto;font-size:1.02rem}
+.nav a{color:#C9D6E8;text-decoration:none;font-size:.92rem;padding:4px 2px}
+.nav a:hover{color:#fff}
+
+/* hero */
+.hero{background:var(--indigo-d);color:#fff;padding:clamp(48px,8vw,92px) 0 0;position:relative;overflow:hidden;
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2px,transparent 2px 9px),
+  repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 2px,transparent 2px 9px)}
+.hero h1{font-size:clamp(2.3rem,6.2vw,4.6rem);font-weight:800;max-width:15ch}
+.hero p.sub{font-size:1.14rem;color:#C9D6E8;max-width:56ch;margin-top:1.1rem}
+.hero .cta{display:inline-block;margin-top:1.6rem;background:var(--mustard);color:#241a00;font-weight:600;padding:.8rem 1.3rem;border-radius:999px;text-decoration:none}
+.hero .cta:hover{background:#f0b414}
+.hero-tape{margin-top:clamp(36px,6vw,64px);padding-bottom:34px}
+.hero-tape .caption{display:flex;justify-content:space-between;align-items:baseline;color:#C9D6E8;font-size:.95rem;margin-bottom:10px;gap:12px;flex-wrap:wrap}
+.hero-tape .big{font-family:var(--display);font-size:clamp(2rem,5vw,3.2rem);font-weight:800;color:#fff}
+
+/* tape gauge */
+.tape{position:relative;height:58px;border-radius:8px;border:2px solid var(--indigo);background:#fff;overflow:hidden;
+  transition:border-color .3s, box-shadow .3s}
+.tape .ticks{position:absolute;inset:0;pointer-events:none;
+  background:
+   repeating-linear-gradient(90deg,rgba(31,58,95,.55) 0 1.5px,transparent 1.5px 10%) bottom/100% 22px no-repeat,
+   repeating-linear-gradient(90deg,rgba(31,58,95,.3) 0 1px,transparent 1px 2%) bottom/100% 11px no-repeat}
+.tape .cloth{position:absolute;left:0;top:0;bottom:0;width:100%;background-color:var(--teal);
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.16) 0 2px,transparent 2px 6px),
+                   repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 6px);
+  transition:width 1s cubic-bezier(.2,.8,.2,1);box-shadow:3px 0 0 rgba(0,0,0,.25)}
+.tape .val{position:absolute;left:14px;top:6px;font-family:var(--display);font-weight:800;font-size:1.45rem;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);z-index:2}
+.tape.neg{border-color:var(--madder);box-shadow:0 0 0 0 rgba(179,52,46,.5);animation:pulse 1.3s infinite;
+  background:repeating-linear-gradient(135deg,#fff 0 8px,var(--madder-bg) 8px 16px)}
+.tape.neg .cloth{width:0!important}
+.tape.neg .val{color:var(--madder);text-shadow:none}
+.tape.empty .val{color:var(--muted);text-shadow:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(179,52,46,.45)}100%{box-shadow:0 0 0 12px rgba(179,52,46,0)}}
+.scale{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);margin-top:4px;padding:0 1px}
+.hero .scale{color:#9fb2cc}
+.hero .tape{border-color:#fff}
+
+/* stage */
+#alur{background:linear-gradient(#fff,#EEF2F7)}
+.stage{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;margin-top:34px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px;position:sticky;top:64px}
+.steps button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:28px 1fr;gap:10px;width:100%;padding:8px 10px;border-radius:10px;font-size:.93rem;color:var(--muted);align-items:center}
+.steps button:hover{background:#fff}
+.steps .n{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:600;background:#fff}
+.steps li.done .n{background:var(--teal);border-color:var(--teal);color:#fff}
+.steps li.on button{background:var(--indigo);color:#fff}
+.steps li.on .n{background:var(--mustard);border-color:var(--mustard);color:#241a00}
+.steps li.warn.on .n{background:var(--madder-bg);border-color:var(--madder-bg);color:var(--madder)}
+.panel{min-width:0}
+.sheet-wrap{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 10px 30px -18px rgba(20,40,67,.5)}
+.sheet-bar{display:flex;gap:8px;align-items:center;background:var(--indigo);color:#fff;padding:8px 14px;font-size:.84rem}
+.sheet-bar i{width:9px;height:9px;border-radius:50%;background:#ffffff55;display:inline-block}
+.sheet-bar span{margin-left:8px}
+.sheet-scroll{overflow-x:auto;position:relative;scroll-behavior:auto}
+.sheet{position:relative;width:max-content;min-width:100%}
+table.xl{border-collapse:collapse;font-size:.82rem;width:max-content}
+.xl th,.xl td{border:1px solid #C9D1DB;padding:0 8px;height:34px;min-width:58px;text-align:right;white-space:nowrap}
+.xl th{background:var(--indigo);color:#fff;font-weight:600;text-align:center;font-size:.72rem;line-height:1.15;height:auto;padding:6px 6px}
+.xl th.feb{background:var(--teal)}
+.xl th.day{background:#E6ECF5;color:var(--indigo);height:26px;font-size:.76rem}
+.xl th.day.feb{background:var(--teal-l);color:var(--teal)}
+.xl td.first,.xl th.first{position:sticky;left:0;z-index:3;min-width:150px;text-align:left}
+.xl td.first{background:#fff;box-shadow:2px 0 0 #C9D1DB}
+.xl th.first{background:var(--indigo)}
+.xl td.in{color:var(--input)}
+.xl td.open{background:var(--input-bg)}
+.xl td.calc{font-weight:600;background:#F5F7FA}
+.xl td.blank{background:#fff}
+.xl td.sisa{font-weight:700}
+.xl td.sisa.minus{background:var(--madder-bg);color:#9C0006}
+.xl td.sisa.habis{background:var(--gray-bg);color:#7B8794;font-style:italic}
+.xl td.sisa.low{background:var(--warn-bg);color:#7A5200}
+.xl td.sub{font-size:.72rem;color:var(--muted);text-align:left;height:auto;padding-top:0;border-top:0}
+.xl tr.total td{background:#FFF4D6;font-weight:700;border-top:2px solid var(--indigo)}
+.xl td.flash{animation:flash 1s}
+@keyframes flash{0%{box-shadow:inset 0 0 0 3px var(--mustard);background:#FFF2BF}100%{box-shadow:inset 0 0 0 0 transparent}}
+.cursor{position:absolute;width:22px;height:22px;z-index:6;pointer-events:none;transition:left .9s cubic-bezier(.3,.8,.2,1),top .9s cubic-bezier(.3,.8,.2,1);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.cursor svg{width:100%;height:100%}
+.cursor.click::after{content:"";position:absolute;left:-6px;top:-6px;width:20px;height:20px;border-radius:50%;border:2px solid var(--mustard);animation:ring .6s}
+@keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(1.8);opacity:0}}
+
+.live{margin-top:18px;display:grid;gap:14px}
+.chips{position:relative;height:0}
+.chip{position:absolute;top:-34px;padding:3px 12px;border-radius:999px;font-weight:700;font-size:.95rem;color:#fff;opacity:0;white-space:nowrap}
+.chip.minus{background:var(--madder)}.chip.plus{background:var(--teal)}.chip.keep{background:var(--indigo)}
+.chip.go{animation:chip 1.8s ease-out}
+@keyframes chip{0%{opacity:0;transform:translateY(-14px)}15%{opacity:1;transform:translateY(0)}70%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+.readout{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.eq{font-family:var(--display);font-weight:700;font-size:clamp(1.1rem,2.6vw,1.6rem);color:var(--indigo)}
+.eq .res{padding:2px 10px;border-radius:8px;background:var(--teal-l);color:var(--teal)}
+.eq .res.minus{background:var(--madder-bg);color:#9C0006}
+.eq .res.habis{background:var(--gray-bg);color:#555}
+.badge{font-size:.85rem;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--teal-l);color:var(--teal)}
+.badge.minus{background:var(--madder-bg);color:#9C0006}.badge.habis{background:var(--gray-bg);color:#555}
+.caption-box{background:var(--indigo);color:#fff;border-radius:12px;padding:16px 20px;display:grid;gap:4px;min-height:104px;position:relative;overflow:hidden}
+.caption-box h3{font-size:1.25rem;font-weight:700}
+.caption-box p{color:#D6E0EE;max-width:70ch}
+.caption-box .bar{position:absolute;left:0;bottom:0;height:4px;background:var(--mustard);width:0}
+.caption-box.warn{background:#7A1F1A}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.controls button{font:inherit;font-weight:600;border:1px solid var(--indigo);background:#fff;color:var(--indigo);border-radius:999px;padding:.5rem 1rem;cursor:pointer;min-height:44px}
+.controls button:hover{background:var(--indigo);color:#fff}
+.controls .play{background:var(--indigo);color:#fff;min-width:110px}
+.controls select{font:inherit;border:1px solid var(--line);border-radius:999px;padding:.5rem .8rem;background:#fff;min-height:44px}
+.rekap{display:none;border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 20px}
+.rekap.show{display:block;animation:rise .6s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rekap h4{font-family:var(--display);margin:0 0 10px;font-size:1.05rem;color:var(--indigo)}
+.rk{display:grid;grid-template-columns:70px 1fr 90px;gap:8px 12px;align-items:center;font-size:.9rem}
+.rk .b{height:18px;border-radius:4px;background:var(--indigo);transition:width 1s}
+.rk .b.f{background:var(--teal)}
+
+/* rumus */
+.formula{margin-top:34px;font-family:var(--display);font-weight:700;font-size:clamp(1.15rem,2.8vw,1.9rem);line-height:1.5;color:var(--indigo)}
+.formula .t{white-space:nowrap}
+.formula .s{display:inline-block;color:var(--muted);margin:0 .3em}
+.formula .x{color:#9aa4b2;text-decoration:line-through;text-decoration-thickness:2px}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.rule{padding:20px 20px 4px 0;border-right:1px solid var(--line);padding-left:20px}
+.rule:first-child{padding-left:0}.rule:last-child{border-right:0}
+.rule .g{font-family:var(--display);font-weight:800;font-size:2.6rem;line-height:1}
+.rule.m .g{color:var(--madder)}.rule.p .g{color:var(--teal)}.rule.k .g{color:var(--indigo)}.rule.o .g{color:var(--mustard)}
+.rule h3{font-size:1.1rem;margin:.5rem 0 .3rem;color:var(--ink)}
+.rule p{color:var(--muted);font-size:.95rem}
+.rule .ex{margin-top:.7rem;font-size:.86rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;display:inline-block}
+
+/* roll baru */
+#baru{background:var(--indigo-d);color:#fff}
+#baru h2{color:#fff}#baru .lead{color:#C9D6E8}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;align-items:end;height:250px;margin-top:40px;position:relative}
+.mon{min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center;gap:6px}
+.mon .col{width:100%;border-radius:6px 6px 0 0;height:0;background:var(--teal);transition:height 1.1s cubic-bezier(.2,.8,.2,1);
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.16) 0 2px,transparent 2px 6px);position:relative}
+.mon .num{font-size:.82rem;color:#C9D6E8;min-height:1.2em}
+.mon .lab{font-size:.86rem;font-weight:600}
+.mon.ev .lab{color:var(--mustard)}
+.pins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 30px;margin-top:26px}
+.pin{border-left:4px solid var(--mustard);padding-left:14px}
+.pin b{display:block;font-family:var(--display);font-size:1.08rem}
+.pin span{color:#C9D6E8;font-size:.95rem}
+.note{margin-top:26px;background:#ffffff14;border:1px dashed #ffffff55;border-radius:10px;padding:14px 18px;color:#E7EDF6;max-width:78ch}
+.note b{color:var(--mustard)}
+
+/* warna */
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;margin-top:30px}
+.lg{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw{flex:none;width:96px;height:36px;border:1px solid #C9D1DB;display:grid;place-items:center;font-size:.88rem;font-weight:600;background:#fff;border-radius:4px}
+.sw.red{background:var(--madder-bg);color:#9C0006;animation:pulse 1.5s infinite}
+.sw.amb{background:var(--warn-bg);color:#7A5200}.sw.gry{background:var(--gray-bg);color:#7B8794;font-style:italic}
+.sw.yel{background:var(--input-bg);color:var(--input)}.sw.pink{background:#FDE7E7}.sw.dgry{background:#D5D9DF}
+.lg b{display:block}.lg span{color:var(--muted);font-size:.92rem}
+
+/* tips */
+#tips{background:#fff}
+details{border-bottom:1px solid var(--line);padding:2px 0}
+summary{cursor:pointer;list-style:none;padding:16px 0;font-family:var(--display);font-weight:700;font-size:1.12rem;display:flex;justify-content:space-between;gap:12px;color:var(--indigo)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--teal);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 18px;color:var(--muted);max-width:72ch}
+details code{background:#EEF2F7;border-radius:4px;padding:1px 6px;color:var(--ink)}
+footer{background:var(--indigo-d);color:#9fb2cc;padding:32px 0;font-size:.92rem}
+
+@media (max-width:900px){
+  .stage{grid-template-columns:1fr}
+  .steps{position:static;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;padding-bottom:8px}
+  .steps button{grid-template-columns:26px auto}
+  .rules{grid-template-columns:1fr 1fr}
+  .rule{border-right:0;padding-left:0;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .legend,.pins{grid-template-columns:1fr}
+  .months{height:200px;gap:4px}
+  .mon:not(.ev) .num{display:none}
+  .mon .lab{font-size:.7rem}
+}
+@media (max-width:520px){
+  .rules{grid-template-columns:1fr}
+  .nav .wrap{flex-wrap:nowrap;overflow-x:auto}
+  .nav b{white-space:nowrap;margin-right:8px}
+  .nav a{white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Navigasi">
+  <div class="wrap">
+    <b>Stok Kain CV BOMBAY GROUP</b>
+    <a href="#alur">Alur input</a><a href="#rumus">Rumus sisa</a><a href="#baru">Roll baru</a><a href="#warna">Arti warna</a><a href="#tips">Tanya jawab</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Isi meter yang keluar. Sisa stok dihitung sendiri.</h1>
+    <p class="sub">Panduan memakai Excel stok kain Per Cabang, Untuk Semua Kain (BLACK OUT, VIE, LOKAL. DSB). Kita ikuti satu roll nyata dari file Anda, dari stok awal sampai habis.</p>
+    <a class="cta" href="#alur">Putar animasinya</a>
+    <div class="hero-tape" aria-hidden="true">
+      <div class="caption"><span>CONTOH : BO AARTHL 618 -1, sisa roll saat ini</span><span class="big" id="heroNum">100 m</span></div>
+      <div class="tape" id="heroTape"><div class="ticks"></div><div class="cloth" id="heroCloth"></div></div>
+      <div class="scale"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100 m</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="alur">
+  <div class="wrap">
+    <h2>Satu roll, dari 100 meter sampai habis</h2>
+    <p class="lead">Ini data yang benar-benar ada di file Anda: roll BO AARTHL 618 -1 dengan stok awal 100 m. Putar otomatis, atau klik langkah di kiri untuk melompat.</p>
+
+    <div class="stage">
+      <ol class="steps" id="steps" aria-label="Langkah"></ol>
+
+      <div class="panel">
+        <div class="sheet-wrap">
+          <div class="sheet-bar"><i></i><i></i><i></i><span>STOK 2027 · Januari dan Februari</span></div>
+          <div class="sheet-scroll" id="sheetScroll">
+            <div class="sheet" id="sheet">
+              <table class="xl" aria-label="Contoh isian Excel">
+                <thead>
+                  <tr>
+                    <th class="first" rowspan="2">NAMA BARANG / KODE PRODUK</th>
+                    <th rowspan="2">SATUAN (M)</th>
+                    <th rowspan="2">STOK AWAL 1 JAN (M)</th>
+                    <th rowspan="2">SUSUT<br>(mengurangi)</th>
+                    <th rowspan="2">CACAT X<br>(tak bisa dijual)</th>
+                    <th rowspan="2">CACAT Y<br>(bisa dijual)</th>
+                    <th rowspan="2">SURPLUS<br>(menambah)</th>
+                    <th colspan="8">JANUARI 2027</th>
+                    <th colspan="5" class="feb">FEBRUARI 2027</th>
+                  </tr>
+                  <tr>
+                    <th>STOK AWAL</th><th class="day">1</th><th class="day">2</th><th class="day">3</th><th class="day">4</th><th class="day">5</th><th>KELUAR</th><th>SISA</th>
+                    <th class="feb">STOK AWAL</th><th class="day feb">1</th><th class="day feb">2</th><th class="feb">KELUAR</th><th class="feb">SISA</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="first in" id="c-desc"></td>
+                    <td class="in" id="c-sat"></td><td class="in open" id="c-open"></td>
+                    <td class="in" id="c-susut"></td><td class="in" id="c-cx"></td><td class="in" id="c-cy"></td><td class="in" id="c-sur"></td>
+                    <td class="calc" id="j-open"></td>
+                    <td class="in" id="j-d1"></td><td class="in" id="j-d2"></td><td class="in" id="j-d3"></td><td class="in" id="j-d4"></td><td class="in" id="j-d5"></td>
+                    <td class="calc" id="j-out"></td><td class="calc sisa" id="j-sisa"></td>
+                    <td class="calc" id="f-open"></td><td class="in" id="f-d1"></td><td class="in" id="f-d2"></td>
+                    <td class="calc" id="f-out"></td><td class="calc sisa" id="f-sisa"></td>
+                  </tr>
+                  <tr>
+                    <td class="first sub" id="c-code"></td><td class="sub" colspan="19"></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="cursor" id="cursor"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 3-8 8-3z" fill="#fff" stroke="#1F3A5F" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="live">
+          <div>
+            <div class="chips" id="chips"></div>
+            <div class="tape" id="tape"><div class="ticks"></div><div class="cloth" id="cloth"></div><div class="val" id="tapeVal">0 m</div></div>
+            <div class="scale"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100 m</span></div>
+          </div>
+          <div class="readout">
+            <div class="eq" id="eq" aria-live="polite"></div>
+            <span class="badge" id="badge">menunggu</span>
+          </div>
+          <div class="caption-box" id="cap" aria-live="polite"><h3 id="capT"></h3><p id="capP"></p><div class="bar" id="capBar"></div></div>
+          <div class="controls">
+            <button class="play" id="play" type="button">Jeda</button>
+            <button id="prev" type="button">Sebelumnya</button>
+            <button id="next" type="button">Berikutnya</button>
+            <label>Kecepatan <select id="speed"><option value="1.5">Pelan</option><option value="1" selected>Normal</option><option value="0.6">Cepat</option></select></label>
+          </div>
+          <div class="rekap" id="rekap">
+            <h4>Hasilnya muncul sendiri di sheet REKAP</h4>
+            <div class="rk"><span>Januari</span><div><div class="b" style="width:0" data-w="87"></div></div><span>keluar 87 m</span>
+              <span>Februari</span><div><div class="b f" style="width:0" data-w="24"></div></div><span>keluar 24 m</span></div>
+            <p style="margin-top:10px;color:var(--muted)">Total keluar roll ini 111 m. Sisa akhir Januari 0 m, sisa akhir Februari <b style="color:#9C0006">−24 m</b> (merah, perlu dicek).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rumus">
+  <div class="wrap">
+    <h2>Satu rumus untuk semua roll</h2>
+    <p class="lead">Excel menghitung sisa setiap bulan dari lima hal. Anda hanya mengisi angkanya.</p>
+    <div class="formula" aria-label="Sisa sama dengan stok awal ditambah masuk dikurangi keluar dikurangi susut dikurangi cacat X ditambah surplus">
+      <span class="t">SISA</span><span class="s">=</span>
+      <span class="t">stok awal</span><span class="s">+</span><span class="t">masuk</span><span class="s">−</span><span class="t">keluar</span><span class="s">−</span><span class="t">susut</span><span class="s">−</span><span class="t">cacat X</span><span class="s">+</span><span class="t">surplus</span>
+      <br><span class="x t">cacat Y</span> <span style="font-size:.6em;color:var(--muted);font-weight:500">tidak ikut dihitung</span>
+    </div>
+    <div class="rules">
+      <div class="rule m"><div class="g">−</div><h3>Susut</h3><p>Meter yang hilang saat dipotong atau ditimbang. Mengurangi sisa.</p><span class="ex">Sisa 5 m, susut 5 → sisa 0</span></div>
+      <div class="rule m"><div class="g">−</div><h3>Cacat X</h3><p>Kain cacat yang tidak bisa dijual. Mengurangi sisa.</p><span class="ex">Sisa 32 m, cacat X 2 → sisa 30</span></div>
+      <div class="rule k"><div class="g">●</div><h3>Cacat Y</h3><p>Cacat ringan, masih bisa dijual. Tetap masuk stok cabang, sisa tidak berubah.</p><span class="ex">Cacat Y 22 → sisa tetap</span></div>
+      <div class="rule p"><div class="g">+</div><h3>Surplus</h3><p>Kelebihan meter dibanding catatan. Menambah sisa.</p><span class="ex">Surplus 5 → sisa naik 5 m</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="baru">
+  <div class="wrap">
+    <h2>Roll yang datang di tengah tahun</h2>
+    <p class="lead">Roll baru tidak perlu stok awal 1 Januari. Isi tanggal masuk dan panjang rollnya, maka stoknya otomatis muncul di bulan itu dan terbawa ke bulan-bulan berikutnya.</p>
+    <div class="months" id="months" aria-label="Contoh sisa per bulan"></div>
+    <div class="pins">
+      <div class="pin"><b>15 Februari, roll masuk 68 m</b><span>Kolom stok awal 1 Jan dikosongkan. Februari langsung terisi 68 m.</span></div>
+      <div class="pin"><b>20 Maret, keluar 12,25 m</b><span>Sisa 55,75 m. Angka ini terbawa sampai Desember kalau tidak ada keluar lagi.</span></div>
+    </div>
+    <p class="note"><b>Catatan:</b> fitur ini membaca <b>tanggal</b> di kolom B. Di file Anda sekarang kolom B berisi kode produk (101001000083). Kalau kolom B diisi kode, roll dianggap roll lama dan stok awalnya harus diisi manual. Susut, cacat X, dan surplus dihitung di bulan tanggal masuk, atau di Januari untuk roll lama.</p>
+  </div>
+</section>
+
+<section id="warna">
+  <div class="wrap">
+    <h2>Arti warna di sheet</h2>
+    <p class="lead">Cukup lihat warnanya. Anda tidak perlu menghafal rumus.</p>
+    <div class="legend">
+      <div class="lg"><div class="sw" style="color:var(--input)">12</div><div><b>Teks biru</b><span>Sel yang Anda isi sendiri</span></div></div>
+      <div class="lg"><div class="sw" style="font-weight:700">88</div><div><b>Teks hitam</b><span>Rumus otomatis, jangan ditimpa</span></div></div>
+      <div class="lg"><div class="sw yel">100</div><div><b>Latar kuning muda</b><span>Stok awal 1 Jan dan batas stok menipis</span></div></div>
+      <div class="lg"><div class="sw red">−24</div><div><b>Sisa merah</b><span>Keluar melebihi stok. Cek angka yang diisi</span></div></div>
+      <div class="lg"><div class="sw amb">8</div><div><b>Sisa kuning</b><span>Stok menipis, di bawah batas (awalnya 10 m, ubah di H2)</span></div></div>
+      <div class="lg"><div class="sw gry">0</div><div><b>Sisa abu-abu</b><span>Roll sudah habis</span></div></div>
+      <div class="lg"><div class="sw dgry"></div><div><b>Tanggal abu-abu</b><span>Tanggal yang tidak ada di bulan itu, misalnya 30 Februari</span></div></div>
+      <div class="lg"><div class="sw pink"></div><div><b>Kolom merah muda</b><span>Hari Minggu</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="tips">
+  <div class="wrap">
+    <h2>Pertanyaan yang sering muncul</h2>
+    <div style="margin-top:24px;max-width:860px">
+      <details><summary>Dalam sehari kain keluar dua kali. Cara isinya?</summary><p>Jumlahkan, lalu isi satu angka di tanggal itu. Contoh keluar 5 m pagi dan 7 m sore: ketik <code>12</code> atau <code>=5+7</code>.</p></details>
+      <details><summary>Sisanya jadi merah. Apa yang salah?</summary><p>Meter yang keluar lebih besar dari stok yang ada. Periksa stok awal 1 Jan, angka keluar harian, dan susut atau cacat X di baris itu. Contoh di atas: Februari keluar 24 m padahal sisa Januari sudah 0.</p></details>
+      <details><summary>Kapan saya mengisi stok awal 1 Jan?</summary><p>Hanya untuk roll lama: isi dengan sisa meter per akhir Desember 2026. Setelah itu stok awal bulan-bulan berikutnya terisi sendiri dari sisa bulan sebelumnya.</p></details>
+      <details><summary>Cacat Y saya isi, kok sisa tidak berkurang?</summary><p>Memang begitu. Cacat Y masih bisa dijual, jadi tetap masuk stok cabang. Hanya susut dan cacat X yang mengurangi sisa.</p></details>
+      <details><summary>Barisnya kurang. Bagaimana menambah roll?</summary><p>Tiap kode program punya 12 baris roll. Sisipkan baris di dalam blok, di atas baris TOTAL, lalu salin rumus dari baris di atasnya.</p></details>
+      <details><summary>Kolom tanggalnya terlalu panjang di layar</summary><p>Klik tombol kecil <code>−</code> di atas huruf kolom untuk melipat kolom tanggal satu bulan. Klik <code>+</code> untuk membukanya lagi.</p></details>
+      <details><summary>Apakah sheet REKAP harus diisi?</summary><p>Tidak. REKAP membaca total keluar dan sisa akhir bulan dari sheet STOK 2027 lalu menampilkannya dalam tabel dan grafik.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Stok Kain Semua Cabang 2027. CV BOMBAY GROUP</div></footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(id){return document.getElementById(id)};
+  var fmt = function(n){
+    var s = (Math.round(n*100)/100).toLocaleString('id-ID',{maximumFractionDigits:2});
+    return (n<0?'−':'')+s.replace('-','');
+  };
+
+  /* ---------- hero tape loop ---------- */
+  (function(){
+    var vals=[100,88,76,13,18,0], i=0, num=$('heroNum'), cloth=$('heroCloth'), tape=$('heroTape');
+    function set(v){ cloth.style.width=v+'%'; num.textContent=fmt(v)+' m'; tape.classList.toggle('empty', v===0); }
+    set(100);
+    if(reduce) return;
+    setInterval(function(){ i=(i+1)%vals.length; set(vals[i]); }, 1700);
+  })();
+
+  /* ---------- steps data ---------- */
+  var steps = [
+    {t:'Tulis data roll', d:'Satu baris sama dengan satu roll. Tulis nama dan kode produknya, lalu panjang roll (SATUAN) 100 m.',
+      set:{'c-desc':'BO AARTHL 618 -1','c-code':'101001000083','c-sat':'100'}, focus:'c-sat'},
+    {t:'Isi stok awal 1 Jan', d:'Sisa roll ini per akhir Desember 2026: 100 m. Kolom STOK AWAL Januari yang berwarna hitam langsung terisi sendiri.',
+      set:{'c-open':'100'}, focus:'c-open'},
+    {t:'Catat keluar 2 Jan', d:'Kain keluar 12 m. Ketik 12 di kolom tanggal 2. TOTAL KELUAR dan SISA berubah otomatis.',
+      set:{'j-d2':'12'}, focus:'j-d2', chip:['−12 m','minus']},
+    {t:'Catat keluar 3 Jan', d:'Keluar lagi 12 m di tanggal 3. Isi di kolom tanggalnya masing-masing.',
+      set:{'j-d3':'12'}, focus:'j-d3', chip:['−12 m','minus']},
+    {t:'Catat keluar 5 Jan', d:'Tanggal 5 keluar 63 m. Total keluar Januari jadi 87 m, sisa 13 m.',
+      set:{'j-d5':'63'}, focus:'j-d5', chip:['−63 m','minus']},
+    {t:'Cacat Y: tetap bisa dijual', d:'Isi cacat Y 22 m. Sisa tidak berubah karena kain ini masih bisa dijual dan tetap masuk stok cabang.',
+      set:{'c-cy':'22'}, focus:'c-cy', chip:['tetap 13 m','keep']},
+    {t:'Surplus: menambah stok', d:'Ada kelebihan 5 m. Isi di kolom SURPLUS, sisa naik dari 13 m jadi 18 m.',
+      set:{'c-sur':'5'}, focus:'c-sur', chip:['+5 m','plus']},
+    {t:'Susut: mengurangi stok', d:'Susut 18 m. Sisa turun dari 18 m jadi 0 m. Roll ini habis dan sel SISA berubah abu-abu.',
+      set:{'c-susut':'18'}, focus:'c-susut', chip:['−18 m','minus']},
+    {t:'Bulan berikutnya otomatis', d:'Anda tidak mengisi apa pun. STOK AWAL Februari mengambil sisa Januari, yaitu 0 m.',
+      set:{}, focus:'f-open', feb:true},
+    {t:'Keluar melebihi stok', d:'Februari keluar 12 m dan 12 m, padahal stok 0. Sisa menjadi −24 m dan merah. Cek lagi angka yang diisi.',
+      set:{'f-d1':'12','f-d2':'12'}, focus:'f-d2', feb:true, warn:true, chip:['−24 m','minus']},
+    {t:'Rekap terhitung sendiri', d:'Total keluar dan sisa akhir bulan sudah masuk ke sheet REKAP. Anda tidak perlu menghitung ulang.',
+      set:{}, focus:'f-sisa', feb:true, warn:true, rekap:true}
+  ];
+
+  /* ---------- build step list ---------- */
+  var list=$('steps');
+  steps.forEach(function(s,i){
+    var li=document.createElement('li'); if(s.warn) li.className='warn';
+    li.innerHTML='<button type="button"><span class="n">'+(i+1)+'</span><span>'+s.t+'</span></button>';
+    li.firstChild.addEventListener('click',function(){ go(i,true); });
+    list.appendChild(li);
+  });
+
+  var cells={};
+  ['c-desc','c-code','c-sat','c-open','c-susut','c-cx','c-cy','c-sur','j-open','j-d1','j-d2','j-d3','j-d4','j-d5','j-out','j-sisa','f-open','f-d1','f-d2','f-out','f-sisa'].forEach(function(id){cells[id]=$(id)});
+  var cur=-1, playing=!reduce, timer=null, typeTimers=[], speed=1, inView=false;
+
+  function stateUpTo(i){
+    var v={}, feb=false;
+    for(var k=0;k<=i;k++){ var s=steps[k]; for(var key in s.set) v[key]=s.set[key]; if(s.feb) feb=true; }
+    return {v:v, feb:feb};
+  }
+  function num(v,k){ return v[k]!==undefined ? parseFloat(v[k]) : 0; }
+
+  function render(i, animKeys){
+    var st=stateUpTo(i), v=st.v;
+    var has=function(k){return v[k]!==undefined};
+    var out=num(v,'j-d1')+num(v,'j-d2')+num(v,'j-d3')+num(v,'j-d4')+num(v,'j-d5');
+    var open=num(v,'c-open');
+    var adj=num(v,'c-susut')+num(v,'c-cx')-num(v,'c-sur');
+    var jSisa=open-out-adj;
+    var fOut=num(v,'f-d1')+num(v,'f-d2'), fSisa=jSisa-fOut;
+    var text={};
+    ['c-desc','c-sat','c-open','c-susut','c-cx','c-cy','c-sur','j-d1','j-d2','j-d3','j-d4','j-d5','f-d1','f-d2'].forEach(function(k){ text[k]=has(k)?v[k]:''; });
+    text['c-code']=has('c-code')?v['c-code']:'';
+    if(has('c-desc')) text['c-desc']=v['c-desc'];
+    text['j-open']= has('c-open')? fmt(open):'';
+    text['j-out']= has('c-open')? fmt(out):'';
+    text['j-sisa']= has('c-open')? fmt(jSisa):'';
+    text['f-open']= st.feb? fmt(jSisa):'';
+    text['f-out']= st.feb? fmt(fOut):'';
+    text['f-sisa']= st.feb? fmt(fSisa):'';
+    for(var k in cells){
+      if(k==='c-code') continue;
+      var el=cells[k], txt=text[k]===undefined?'':text[k];
+      if(animKeys && animKeys.indexOf(k)>-1 && !reduce && /^(c-|j-d|f-d)/.test(k)){ typeInto(el,txt); }
+      else if(el.textContent!==txt){ el.textContent=txt; if(animKeys){ el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } }
+    }
+    $('c-code').textContent= text['c-code'];
+    if(!has('c-code')) $('c-code').textContent='';
+    function cls(el,val,show){
+      el.classList.remove('minus','habis','low');
+      if(!show) return;
+      if(val<0) el.classList.add('minus'); else if(val===0 && (open>0||val===0)) el.classList.add('habis'); else if(val<=10) el.classList.add('low');
+    }
+    cls($('j-sisa'),jSisa,has('c-open')); cls($('f-sisa'),fSisa,st.feb);
+
+    /* tape + equation use the month in focus */
+    var febView = st.feb, val = febView? fSisa : (has('c-open')? jSisa : 0);
+    var shown = has('c-open') || febView;
+    var cloth=$('cloth'), tape=$('tape');
+    cloth.style.width = Math.max(0,Math.min(100,val))+'%';
+    tape.classList.toggle('neg', shown && val<0);
+    tape.classList.toggle('empty', shown && val===0);
+    $('tapeVal').textContent = shown? fmt(val)+' m' : '— m';
+    var status = !shown? ['menunggu','']: val<0? ['MINUS, cek input','minus'] : val===0? ['HABIS','habis'] : val<=10? ['menipis','minus'] : ['aman',''];
+    var b=$('badge'); b.textContent=status[0]; b.className='badge '+status[1];
+    var eq='';
+    if(!shown){ eq='Isi stok awal untuk mulai'; }
+    else{
+      var parts=[], o=febView? 0:open;
+      var outs = febView? [num(v,'f-d1'),num(v,'f-d2')] : [num(v,'j-d1'),num(v,'j-d2'),num(v,'j-d3'),num(v,'j-d4'),num(v,'j-d5')];
+      if(febView) o=jSisa;
+      parts.push(fmt(o));
+      outs.forEach(function(x){ if(x) parts.push('− '+fmt(x)); });
+      if(!febView){ if(num(v,'c-sur')) parts.push('+ '+fmt(num(v,'c-sur'))); if(num(v,'c-susut')) parts.push('− '+fmt(num(v,'c-susut'))); if(num(v,'c-cx')) parts.push('− '+fmt(num(v,'c-cx'))); }
+      var rc = val<0?' minus':(val===0?' habis':'');
+      eq=(febView?'Feb: ':'Jan: ')+parts.join(' ')+' = <span class="res'+rc+'">'+fmt(val)+'</span>';
+    }
+    $('eq').innerHTML=eq;
+  }
+
+  function typeInto(el,txt){
+    el.textContent=''; el.classList.remove('flash');
+    var n=0;
+    if(!txt){return;}
+    var t=setInterval(function(){ n++; el.textContent=txt.slice(0,n); if(n>=txt.length){ clearInterval(t); el.classList.add('flash'); } }, 70);
+    typeTimers.push(t);
+  }
+
+  function moveCursor(id, click){
+    var el=$(id), sheet=$('sheet'), sc=$('sheetScroll'), cur=$('cursor');
+    if(!el) return;
+    var r=el.getBoundingClientRect(), sr=sheet.getBoundingClientRect();
+    var left=r.left-sr.left+r.width*0.55, top=r.top-sr.top+r.height*0.45;
+    cur.style.left=left+'px'; cur.style.top=top+'px';
+    var target=left - sc.clientWidth/2 + 140;
+    if(reduce) sc.scrollLeft=Math.max(0,target);
+    else sc.scrollTo({left:Math.max(0,target),behavior:'smooth'});
+    cur.classList.remove('click');
+    if(click && !reduce){ setTimeout(function(){ cur.classList.add('click'); }, 800); }
+  }
+
+  function chip(c){
+    var box=$('chips'); box.innerHTML='';
+    if(!c||reduce) return;
+    var e=document.createElement('span'); e.className='chip '+c[1]; e.textContent=c[0];
+    var pct = Math.max(2, Math.min(88, parseFloat($('cloth').style.width)||10));
+    e.style.left='calc('+pct+'% - 30px)';
+    box.appendChild(e); void e.offsetWidth; e.classList.add('go');
+  }
+
+  function go(i, manual){
+    clearTimeout(timer); typeTimers.forEach(clearInterval); typeTimers=[];
+    i=(i+steps.length)%steps.length;
+    var s=steps[i];
+    // render previous state silently, then animate this step
+    render(i-1<0? -1 : i-1, null);
+    cur=i;
+    Array.prototype.forEach.call(list.children,function(li,k){ li.classList.toggle('done',k<i); li.classList.toggle('on',k===i); });
+    if(window.innerWidth<=900){ var on=list.children[i]; if(on) list.scrollTo({left:on.offsetLeft-12,behavior:reduce?'auto':'smooth'}); }
+    $('capT').textContent=(i+1)+'. '+s.t; $('capP').textContent=s.d;
+    $('cap').classList.toggle('warn',!!s.warn);
+    moveCursor(s.focus,true);
+    var keys=Object.keys(s.set);
+    setTimeout(function(){
+      render(i, keys);
+      chip(s.chip);
+    }, reduce?0:900);
+    $('rekap').classList.toggle('show', !!s.rekap);
+    if(s.rekap){ setTimeout(function(){ Array.prototype.forEach.call(document.querySelectorAll('.rk .b'),function(b){ b.style.width=(b.dataset.w/87*100)+'%'; }); },100); }
+    else { Array.prototype.forEach.call(document.querySelectorAll('.rk .b'),function(b){ b.style.width='0'; }); }
+    // progress bar
+    var bar=$('capBar'); bar.style.transition='none'; bar.style.width='0';
+    var dur=Math.round(4600*speed);
+    if(playing && inView){
+      void bar.offsetWidth; bar.style.transition='width '+dur+'ms linear'; bar.style.width='100%';
+      timer=setTimeout(function(){ go(cur+1,false); }, dur);
+    }
+  }
+
+  function setPlaying(p){
+    playing=p; $('play').textContent=p?'Jeda':'Putar';
+    if(p){ go(cur<0?0:cur,false); } else { clearTimeout(timer); $('capBar').style.transition='none'; $('capBar').style.width='0'; }
+  }
+  $('play').addEventListener('click',function(){ setPlaying(!playing); });
+  $('prev').addEventListener('click',function(){ playing=false; $('play').textContent='Putar'; go(cur-1,true); });
+  $('next').addEventListener('click',function(){ playing=false; $('play').textContent='Putar'; go(cur+1,true); });
+  $('speed').addEventListener('change',function(e){ speed=parseFloat(e.target.value); if(playing) go(cur,false); });
+  if(reduce) $('play').textContent='Putar';
+
+  /* start when visible */
+  go(0,false);
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      inView=e.isIntersecting;
+      if(inView && playing) go(cur<0?0:cur,false);
+      if(!inView){ clearTimeout(timer); }
+    });
+  },{threshold:.25});
+  io.observe($('alur'));
+
+  /* ---------- roll baru bars ---------- */
+  (function(){
+    var names=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    var vals=[0,68,55.75,55.75,55.75,55.75,55.75,55.75,55.75,55.75,55.75,55.75];
+    var box=$('months');
+    names.forEach(function(n,i){
+      var d=document.createElement('div'); d.className='mon'+(i===1||i===2?' ev':'');
+      d.innerHTML='<div class="num">'+(vals[i]?fmt(vals[i]):'0')+'</div><div class="col" data-h="'+(vals[i]/68*190)+'"></div><div class="lab">'+n+'</div>';
+      box.appendChild(d);
+    });
+    var done=false;
+    new IntersectionObserver(function(es){
+      if(done||!es[0].isIntersecting) return; done=true;
+      Array.prototype.forEach.call(box.querySelectorAll('.col'),function(c,i){
+        setTimeout(function(){ c.style.height=c.dataset.h+'px'; }, reduce?0:i*110);
+      });
+    },{threshold:.4}).observe(box);
+  })();
+})();
+</script>
+</body>
+</html>
