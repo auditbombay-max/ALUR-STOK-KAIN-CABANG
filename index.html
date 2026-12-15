@@ -195,6 +195,50 @@ details p{padding:0 0 18px;color:var(--muted);max-width:72ch}
 details code{background:#EEF2F7;border-radius:4px;padding:1px 6px;color:var(--ink)}
 footer{background:var(--indigo-d);color:#9fb2cc;padding:32px 0;font-size:.92rem}
 
+
+/* v2 */
+.prog{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--mustard),#ff7a59,var(--teal));z-index:50}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#ffd45e,#5eead4,#ffd45e);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.hero-art{position:absolute;right:max(16px,calc(50% - 590px));top:48px;width:min(380px,36vw);opacity:.95;pointer-events:none}
+.hero-art .spin{transform-origin:110px 130px;animation:spin 9s linear infinite}
+.hero-art .wave{stroke-dasharray:14 10;animation:dash 1.6s linear infinite}
+.hero-art .fl{animation:bob 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes dash{to{stroke-dashoffset:-48}}
+@keyframes bob{50%{transform:translateY(-7px)}}
+#petunjuk{background:#fff}
+.legendtags{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;font-size:.85rem;font-weight:600}
+.tg{padding:3px 12px;border-radius:999px}.tg.isi{background:#E4E9FF;color:#1b2bd6}.tg.auto{background:var(--teal-l);color:var(--teal)}.tg.tips{background:#FFF0C2;color:#7A5200}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:30px}
+.pc{position:relative;border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;background:linear-gradient(#fff,#F7F9FC);opacity:0;transform:translateY(26px) scale(.96);transition:opacity .6s,transform .6s cubic-bezier(.2,.9,.3,1.2),box-shadow .25s}
+.pc.in{opacity:1;transform:none}
+.pc:hover{transform:translateY(-6px);box-shadow:0 18px 30px -18px rgba(20,40,67,.55)}
+.pc .no{position:absolute;right:14px;top:6px;font-family:var(--display);font-weight:800;font-size:3rem;line-height:1;color:rgba(31,58,95,.08)}
+.pc .ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;margin-bottom:12px}
+.pc.isi .ic{background:#E4E9FF;color:#1b2bd6}.pc.auto .ic{background:var(--teal-l);color:var(--teal)}.pc.tips .ic{background:#FFF0C2;color:#8a5a00}
+.pc .ic svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pc .ic svg *{stroke-dasharray:1;stroke-dashoffset:1}
+.pc.in .ic svg *{animation:draw 1.3s .25s ease forwards}
+.pc.in .ic svg{animation:bob 3.2s 1.5s ease-in-out infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pc h3{font-size:1.12rem;color:var(--indigo);margin-bottom:6px}
+.pc p{font-size:.92rem;color:var(--muted)}
+.pc .tg{display:inline-block;margin-top:10px;font-size:.74rem}
+.flow{margin-top:44px;border-radius:18px;background:var(--indigo-d);padding:22px 18px 10px;color:#fff}
+.flow h3{font-size:1.2rem;padding:0 8px}
+.flow svg{width:100%;height:auto;display:block}
+.flow .ln{fill:none;stroke:#5eead4;stroke-width:3;stroke-dasharray:8 8;animation:dash 1s linear infinite}
+.flow text{font-family:var(--display);font-weight:700;fill:#fff;font-size:15px}
+.flow .sm{font-family:var(--body);font-weight:500;font-size:12px;fill:#C9D6E8}
+.ex2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.xc{border:1px solid var(--line);border-radius:16px;padding:18px;background:#F7F9FC}
+.xc h3{font-size:1.05rem;color:var(--indigo)}.xc p{font-size:.9rem;color:var(--muted);margin:4px 0 12px}
+.seg{display:flex;height:34px;border-radius:8px;overflow:hidden;background:#fff;border:2px solid var(--indigo)}
+.seg i{display:grid;place-items:center;font-style:normal;font-size:.78rem;font-weight:700;color:#fff;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);overflow:hidden;white-space:nowrap}
+.seg i:nth-child(1){background:var(--madder)}.seg i:nth-child(2){background:#7A1F1A}.seg i.ok{background:var(--teal)}
+.xc .res{margin-top:10px;font-family:var(--display);font-weight:700;color:var(--indigo)}
+@media(max-width:900px){.hero-art{display:none}.ex2{grid-template-columns:1fr}}
 @media (max-width:900px){
   .stage{grid-template-columns:1fr}
   .steps{position:static;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;padding-bottom:8px}
@@ -219,19 +263,25 @@ footer{background:var(--indigo-d);color:#9fb2cc;padding:32px 0;font-size:.92rem}
 </style>
 </head>
 <body>
+<div class="prog" id="prog"></div>
 
 <nav class="nav" aria-label="Navigasi">
   <div class="wrap">
     <b>Stok Kain CV BOMBAY GROUP</b>
-    <a href="#alur">Alur input</a><a href="#rumus">Rumus sisa</a><a href="#baru">Roll baru</a><a href="#warna">Arti warna</a><a href="#tips">Tanya jawab</a>
+    <a href="#petunjuk">12 Petunjuk</a><a href="#alur">Alur input</a><a href="#rumus">Rumus sisa</a><a href="#baru">Roll baru</a><a href="#warna">Arti warna</a><a href="#tips">Tanya jawab</a>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <h1>Isi meter yang keluar. Sisa stok dihitung sendiri.</h1>
-    <p class="sub">Panduan memakai Excel stok kain Per Cabang, Untuk Semua Kain (BLACK OUT, VIE, LOKAL. DSB). Kita ikuti satu roll nyata dari file Anda, dari stok awal sampai habis.</p>
-    <a class="cta" href="#alur">Putar animasinya</a>
+    <svg class="hero-art" viewBox="0 0 380 300" aria-hidden="true">
+  <g class="fl"><g class="spin"><circle cx="110" cy="130" r="82" fill="#0F766E"/><circle cx="110" cy="130" r="64" fill="none" stroke="#5eead4" stroke-width="3" stroke-dasharray="6 5"/><circle cx="110" cy="130" r="44" fill="none" stroke="#99f6e4" stroke-width="3" stroke-dasharray="6 5"/><circle cx="110" cy="130" r="24" fill="#E0A100"/><circle cx="110" cy="130" r="8" fill="#142843"/></g>
+  <path class="wave" d="M110 212C170 250 230 190 290 236S350 262 372 244" fill="none" stroke="#5eead4" stroke-width="14" stroke-linecap="round"/></g>
+  <g class="fl" style="animation-delay:-1.5s"><rect x="236" y="40" width="120" height="74" rx="10" fill="#fff"/><rect x="236" y="40" width="120" height="20" rx="10" fill="#1F3A5F"/><path d="M248 78h40M248 92h64" stroke="#0000FF" stroke-width="4" stroke-linecap="round"/><rect x="318" y="72" width="26" height="14" rx="3" fill="#FFE08A"/><path d="M318 94h26" stroke="#B3342E" stroke-width="4" stroke-linecap="round"/></g>
+</svg>
+<h1>Isi meter yang keluar. <em>Sisa stok dihitung sendiri.</em></h1>
+    <p class="sub">Panduan bergambar dari sheet PETUNJUK PENGISIAN Excel Stok Kain Cabang 2027: 12 langkah, contoh nyata, dan arti warna. Kita ikuti satu roll nyata dari file Anda, dari stok awal sampai habis.</p>
+    <a class="cta" href="#petunjuk">Mulai dari 12 petunjuk</a>
     <div class="hero-tape" aria-hidden="true">
       <div class="caption"><span>CONTOH : BO AARTHL 618 -1, sisa roll saat ini</span><span class="big" id="heroNum">100 m</span></div>
       <div class="tape" id="heroTape"><div class="ticks"></div><div class="cloth" id="heroCloth"></div></div>
@@ -239,6 +289,34 @@ footer{background:var(--indigo-d);color:#9fb2cc;padding:32px 0;font-size:.92rem}
     </div>
   </div>
 </header>
+
+<section id="petunjuk">
+  <div class="wrap">
+    <h2>12 petunjuk pengisian, sekali lihat</h2>
+    <p class="lead">Ringkasan sheet PETUNJUK PENGISIAN. Tiap kartu punya label: mana yang Anda isi, mana yang otomatis, dan mana yang hanya tips.</p>
+    <div class="legendtags"><span class="tg isi">Anda isi</span><span class="tg auto">Otomatis</span><span class="tg tips">Tips</span></div>
+    <div class="cards" id="cards"></div>
+
+    <div class="flow" id="flow">
+      <h3>Anda isi satu sheet, dua rekap terisi sendiri</h3>
+      <svg viewBox="0 0 760 210" role="img" aria-label="Alur data dari sheet STOK 2027 ke REKAP JENIS dan REKAP PRODUK">
+        <rect x="20" y="62" width="210" height="86" rx="14" fill="#1b2bd6"/><text x="125" y="100" text-anchor="middle">STOK 2027</text><text class="sm" x="125" y="124" text-anchor="middle">satu baris = satu roll</text>
+        <path class="ln" d="M232 90C320 90 330 45 440 45"/><path class="ln" d="M232 120C320 120 330 165 440 165"/>
+        <circle r="6" fill="#FFD45E"><animateMotion dur="2.4s" repeatCount="indefinite" path="M232 90C320 90 330 45 440 45"/></circle>
+        <circle r="6" fill="#FFD45E"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M232 120C320 120 330 165 440 165"/></circle>
+        <rect x="440" y="10" width="300" height="70" rx="14" fill="#0F766E"/><text x="590" y="42" text-anchor="middle">REKAP JENIS</text><text class="sm" x="590" y="62" text-anchor="middle">maks. 15 jenis, kolom CEK harus 0</text>
+        <rect x="440" y="130" width="300" height="70" rx="14" fill="#B7791F"/><text x="590" y="162" text-anchor="middle">REKAP PRODUK</text><text class="sm" x="590" y="182" text-anchor="middle" style="fill:#fff">keluar, sisa, dan status Desember</text>
+      </svg>
+    </div>
+
+    <div class="ex2" id="ex2">
+      <div class="xc"><h3>Contoh 1: roll lama</h3><p>Stok awal 1 Jan 32,5 m. Keluar 4,5 m (5 Jan) dan 10 m (20 Mar).</p>
+        <div class="seg"><i data-w="13.8">4,5</i><i data-w="30.8">10</i><i class="ok" data-w="55.4">sisa 18</i></div><div class="res">32,5 − 4,5 − 10 = 18 m</div></div>
+      <div class="xc"><h3>Contoh 2: roll baru 2027</h3><p>Masuk 15 Feb 2027, panjang 68 m, stok awal dikosongkan. Keluar 12,25 m (20 Mar).</p>
+        <div class="seg"><i data-w="18">12,25</i><i class="ok" data-w="82">sisa 55,75</i></div><div class="res">68 − 12,25 = 55,75 m</div></div>
+    </div>
+  </div>
+</section>
 
 <section id="alur">
   <div class="wrap">
@@ -348,8 +426,6 @@ footer{background:var(--indigo-d);color:#9fb2cc;padding:32px 0;font-size:.92rem}
       <div class="pin"><b>15 Februari, roll masuk 68 m</b><span>Kolom stok awal 1 Jan dikosongkan. Februari langsung terisi 68 m.</span></div>
       <div class="pin"><b>20 Maret, keluar 12,25 m</b><span>Sisa 55,75 m. Angka ini terbawa sampai Desember kalau tidak ada keluar lagi.</span></div>
     </div>
-    <p class="note"><b>Catatan:</b> fitur ini membaca <b>tanggal</b> di kolom B. Di file Anda sekarang kolom B berisi kode produk (101001000083). Kalau kolom B diisi kode, roll dianggap roll lama dan stok awalnya harus diisi manual. Susut, cacat X, dan surplus dihitung di bulan tanggal masuk, atau di Januari untuk roll lama.</p>
-  </div>
 </section>
 
 <section id="warna">
@@ -361,7 +437,7 @@ footer{background:var(--indigo-d);color:#9fb2cc;padding:32px 0;font-size:.92rem}
       <div class="lg"><div class="sw" style="font-weight:700">88</div><div><b>Teks hitam</b><span>Rumus otomatis, jangan ditimpa</span></div></div>
       <div class="lg"><div class="sw yel">100</div><div><b>Latar kuning muda</b><span>Stok awal 1 Jan dan batas stok menipis</span></div></div>
       <div class="lg"><div class="sw red">−24</div><div><b>Sisa merah</b><span>Keluar melebihi stok. Cek angka yang diisi</span></div></div>
-      <div class="lg"><div class="sw amb">8</div><div><b>Sisa kuning</b><span>Stok menipis, di bawah batas (awalnya 10 m, ubah di H2)</span></div></div>
+      <div class="lg"><div class="sw amb">8</div><div><b>Sisa kuning</b><span>Stok menipis, di bawah batas (awalnya 10 m, ubah di sel I2)</span></div></div>
       <div class="lg"><div class="sw gry">0</div><div><b>Sisa abu-abu</b><span>Roll sudah habis</span></div></div>
       <div class="lg"><div class="sw dgry"></div><div><b>Tanggal abu-abu</b><span>Tanggal yang tidak ada di bulan itu, misalnya 30 Februari</span></div></div>
       <div class="lg"><div class="sw pink"></div><div><b>Kolom merah muda</b><span>Hari Minggu</span></div></div>
@@ -377,7 +453,9 @@ footer{background:var(--indigo-d);color:#9fb2cc;padding:32px 0;font-size:.92rem}
       <details><summary>Sisanya jadi merah. Apa yang salah?</summary><p>Meter yang keluar lebih besar dari stok yang ada. Periksa stok awal 1 Jan, angka keluar harian, dan susut atau cacat X di baris itu. Contoh di atas: Februari keluar 24 m padahal sisa Januari sudah 0.</p></details>
       <details><summary>Kapan saya mengisi stok awal 1 Jan?</summary><p>Hanya untuk roll lama: isi dengan sisa meter per akhir Desember 2026. Setelah itu stok awal bulan-bulan berikutnya terisi sendiri dari sisa bulan sebelumnya.</p></details>
       <details><summary>Cacat Y saya isi, kok sisa tidak berkurang?</summary><p>Memang begitu. Cacat Y masih bisa dijual, jadi tetap masuk stok cabang. Hanya susut dan cacat X yang mengurangi sisa.</p></details>
-      <details><summary>Barisnya kurang. Bagaimana menambah roll?</summary><p>Tiap kode program punya 12 baris roll. Sisipkan baris di dalam blok, di atas baris TOTAL, lalu salin rumus dari baris di atasnya.</p></details>
+      <details><summary>Barisnya kurang. Bagaimana menambah roll?</summary><p>Sheet sudah punya 300 baris siap pakai. Perlu lebih? Salin baris paling bawah ke bawahnya, lalu perluas rentang filter.</p></details>
+      <details><summary>Bagaimana melihat satu jenis atau satu produk saja?</summary><p>Klik panah filter di judul kolom JENIS KAIN atau KODE PRODUK. Baris TOTAL di atas ikut menyesuaikan.</p></details>
+      <details><summary>Rekap jenis kainnya terpecah. Kenapa?</summary><p>Ejaan JENIS KAIN harus sama persis (mis. BLACK OUT). REKAP JENIS memuat maks. 15 jenis, selebihnya masuk baris Lainnya.</p></details>
       <details><summary>Kolom tanggalnya terlalu panjang di layar</summary><p>Klik tombol kecil <code>−</code> di atas huruf kolom untuk melipat kolom tanggal satu bulan. Klik <code>+</code> untuk membukanya lagi.</p></details>
       <details><summary>Apakah sheet REKAP harus diisi?</summary><p>Tidak. REKAP membaca total keluar dan sisa akhir bulan dari sheet STOK 2027 lalu menampilkannya dalam tabel dan grafik.</p></details>
     </div>
@@ -606,6 +684,38 @@ footer{background:var(--indigo-d);color:#9fb2cc;padding:32px 0;font-size:.92rem}
       });
     },{threshold:.4}).observe(box);
   })();
+})();
+</script>
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ic={1:'<rect x="8" y="10" width="32" height="28" rx="4"/><path d="M14 19h20M14 27h12"/>',2:'<ellipse cx="17" cy="24" rx="7" ry="14"/><path d="M17 10h22v28H17"/><ellipse cx="17" cy="24" rx="2" ry="5"/>',3:'<rect x="8" y="12" width="32" height="28" rx="4"/><path d="M8 21h32M16 7v8M32 7v8"/><circle cx="18" cy="30" r="2"/>',4:'<path d="M12 8v34M12 10h24l-6 8 6 8H12"/>',5:'<path d="M24 7v28M12 25l12 12 12-12M12 43h24"/>',6:'<path d="M38 20A14 14 0 0 0 12 16M10 28a14 14 0 0 0 26 4M12 8v8h8M36 40v-8h-8"/>',7:'<path d="M12 16h14M19 9v14M26 36h14M12 40l12-14"/>',8:'<path d="M8 10h32L28 26v12l-8 4V26z"/>',9:'<rect x="8" y="9" width="32" height="9"/><rect x="8" y="21" width="32" height="9"/><path d="M24 34v9M19.5 38.5h9"/>',10:'<rect x="8" y="10" width="9" height="28"/><rect x="20" y="10" width="9" height="28"/><rect x="32" y="10" width="9" height="28" fill="#fbb"/>',11:'<path d="M9 41V26M19 41V10M29 41V30M39 41V18"/>',12:'<rect x="8" y="8" width="32" height="32" rx="3"/><path d="M8 20h32M8 30h32M20 8v32"/>'};
+  var d=[
+   ['isi','Isi pengaturan','Di sheet STOK 2027, isi NAMA TOKO, CABANG, dan TAHUN di bagian atas (sel biru berlatar kuning).'],
+   ['isi','Satu baris = satu roll','Isi KODE PRODUK, JENIS KAIN (mis. BLACK OUT), dan NAMA BARANG. Tulis jenis dengan ejaan yang sama agar rekap tidak terpecah.'],
+   ['isi','Tanggal dan panjang roll','KETERANGAN / NO. ROLL boleh kosong. TANGGAL MASUK hanya untuk roll masuk 2027 (mis. 15/02/2027). PANJANG ROLL dalam meter.'],
+   ['isi','Stok awal 1 Jan','Sisa meter roll per akhir Desember 2026, hanya untuk roll lama. Roll baru 2027: isi tanggal masuk dan panjang, stok awal kosong.'],
+   ['isi','Catat meter keluar','Isi di kolom tanggal 1 sampai 31 bulan yang sesuai. Tidak boleh negatif. Keluar dua kali sehari: jumlahkan, mis. =5+7.'],
+   ['auto','Dihitung otomatis','TOTAL KELUAR, SISA, dan STOK AWAL bulan berikutnya terhitung sendiri (stok awal bulan = sisa bulan sebelumnya).'],
+   ['isi','Susut, cacat, surplus','SUSUT dan CACAT X mengurangi SISA. CACAT Y tidak. SURPLUS menambah. Dihitung di bulan tanggal masuk roll (roll lama: Januari), lalu terbawa.'],
+   ['tips','Lihat satu jenis saja','Klik panah filter di judul kolom JENIS KAIN atau KODE PRODUK. Baris TOTAL di atas ikut menyesuaikan.'],
+   ['tips','300 baris siap pakai','Perlu lebih? Salin baris paling bawah ke bawahnya dan perluas rentang filter.'],
+   ['tips','Kalender pintar','Tanggal yang tidak ada (30 sampai 31 Feb) abu-abu, hari Minggu merah muda. Lipat kolom tanggal dengan tombol [–] di atas huruf kolom.'],
+   ['auto','REKAP JENIS','Total keluar, sisa akhir bulan, stok awal, dan ringkasan tahunan per jenis. Kolom CEK harus 0. Maks. 15 jenis, selebihnya baris Lainnya.'],
+   ['auto','REKAP PRODUK','Keluar dan sisa tiap produk per bulan plus status Desember. Produk muncul dari kode produk. Kedua rekap tidak perlu diisi.']];
+  var tl={isi:'Anda isi',auto:'Otomatis',tips:'Tips'}, box=document.getElementById('cards');
+  d.forEach(function(x,i){
+    var c=document.createElement('article'); c.className='pc '+x[0]; c.style.transitionDelay=reduce?'0s':((i%4)*.09)+'s';
+    c.innerHTML='<span class="no">'+(i+1)+'</span><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true">'+ic[i+1]+'</svg></div><h3>'+x[1]+'</h3><p>'+x[2]+'</p><span class="tg '+x[0]+'">'+tl[x[0]]+'</span>';
+    c.querySelectorAll('svg *').forEach(function(e){e.setAttribute('pathLength','1')});
+    box.appendChild(c);
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});
+  box.querySelectorAll('.pc').forEach(function(c){reduce?c.classList.add('in'):io.observe(c)});
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('.seg i').forEach(function(i,k){setTimeout(function(){i.style.width=i.dataset.w+'%'},reduce?0:k*450)});io2.unobserve(e.target)}})},{threshold:.4});
+  io2.observe(document.getElementById('ex2'));
+  var p=document.getElementById('prog');
+  addEventListener('scroll',function(){var h=document.documentElement;p.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 })();
 </script>
 </body>
